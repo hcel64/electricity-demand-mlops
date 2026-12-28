@@ -1,0 +1,2 @@
+run_date,status,winner,wmape_arima,wmape_naive,wmape_tft,last_data_day,filled_days,level_change,alerts,code_version,data_hash,details
+2026-12-28,published,arima,0.042,0.0469,0.0434,2026-12-27,0,0.0295,,none,8c330779926f,"{""arima"": {""order"": ""(2, 0, 1)(0, 1, 1, 7)"", ""aic"": 4716.2, ""adf_p"": 1.2463311294386744e-10, ""ljung_box_p"": 0.020324041379836538}, ""tft"": {""epochs"": 20, ""val_loss"": 0.825}, ""libraries"": {""statsmodels"": ""0.15.0"", ""torch"": ""2.16.0"", ""pytorch-forecasting"": ""1.8.0""}}"
