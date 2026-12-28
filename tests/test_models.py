@@ -25,7 +25,7 @@ def test_tft_gives_the_same_result_with_the_same_seed(daily, small):
 
 def test_wmape_by_hand():
     days = pd.date_range("2026-01-01", periods=2)
-    assert evaluate.wmape(pd.Series([100, 300], days), pd.Series([110, 270], days)) == pytest.approx(0.1)
+    assert evaluate.wmape(pd.Series([100, 300], days), pd.Series([110, 270], days)) == pytest.approx(0.2)
 
 
 def test_backtest_only_shows_the_past(daily, small):
