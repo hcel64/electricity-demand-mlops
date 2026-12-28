@@ -32,17 +32,22 @@ The error measure is WMAPE: the sum of absolute errors divided by the sum of act
 
 ## Results
 
-Backtest of the run on 28 December 2026 (12 weeks, 84 days):
+Backtest of the first run on GitHub, 28 December 2026 (12 weeks, 84 days):
 
 | Model | WMAPE |
 |---|---|
 | Seasonal ARIMA | **4.20%** |
-| TFT | 4.34% |
 | Same day last week | 4.69% |
+| TFT | 4.97% |
+
+The chart below is updated by every weekly run, so its numbers move on from this table.
 
 ![Backtest](results/backtest.png)
 
-The same test on four separate 12-week periods, with five random seeds for the TFT:
+**The TFT result depends on the machine.** With the same code, data and seed it was 4.34% on an Apple laptop and 4.97% on
+the Linux machine of GitHub, once better and once worse than the baseline. ARIMA gave 4.20% on both.
+
+The same test on four separate 12-week periods, run on the laptop with five random seeds for the TFT:
 
 | Period ending | ARIMA | TFT, mean (range) | Same day last week |
 |---|---|---|---|
@@ -51,7 +56,7 @@ The same test on four separate 12-week periods, with five random seeds for the T
 | 12 Jul 2026 | **3.32%** | 4.06% (3.91 to 4.22) | 4.75% |
 | 19 Apr 2026 | **3.60%** | 4.85% (4.34 to 5.29) | 5.37% |
 
-- Both models beat the baseline in every period. ARIMA had the lower average error in all four, clearly in two of them.
+- On the laptop both models beat the baseline in every period. ARIMA had the lower average error in all four, clearly in two of them.
   With one short series, the larger model brought no gain.
 - The settings of the TFT were chosen on the period ending 4 October, so its result there is slightly optimistic.
 - **Christmas week is the weak point.** In a replay of 21 to 27 December, all three were about 15% wrong, because none
@@ -90,7 +95,8 @@ pytest                           # tests, no internet needed
 
 - No weather and no holidays, by choice. A forecast for real use would need both.
 - The source can revise recent values, so a later download may differ slightly.
-- The TFT can give slightly different results on another type of computer, even with the same seed.
+- The TFT is not stable: another seed or another type of computer can change its error by more than half a point.
+  Averaging several trained networks would be the usual remedy.
 
 ## Data and licence
 
